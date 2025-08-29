@@ -1,3 +1,4 @@
+# Part 1: Designing Your Own Class
 class Smartphone:
     def __init__(self, brand, model, battery_life):
         self.brand = brand
@@ -27,3 +28,44 @@ print(phone1.check_battery())
 phone2 = SmartphoneWithCamera("Samsung", "Galaxy S22", 18, 108)
 print(phone2.make_call("Alice"))
 print(phone2.take_photo())
+
+# Part 2: Polymorphism Challenge
+class Animal:
+    def move(self):
+        raise NotImplementedError("Subclasses must implement this method")
+
+class Dog(Animal):
+    def move(self):
+        return "Running 🐕"
+
+class Fish(Animal):
+    def move(self):
+        return "Swimming 🐟"
+
+class Vehicle:
+    def move(self):
+        raise NotImplementedError("Subclasses must implement this method")
+
+class Car(Vehicle):
+    def move(self):
+        return "Driving 🚗"
+
+class Plane(Vehicle):
+    def move(self):
+        return "Flying ✈️"
+
+# Creating instances of Animal classes
+dog = Dog()
+fish = Fish()
+
+# Creating instances of Vehicle classes
+car = Car()
+plane = Plane()
+
+# Demonstrating polymorphism
+for creature in (dog, fish):
+    print(creature.move())
+
+for vehicle in (car, plane):
+    print(vehicle.move())
+
